@@ -10,6 +10,5 @@ dependencies = [
     "python-dotenv",
     "livekit-agents[google]~=1.3",
     "livekit-agents[images]",
-    "pyfirmata2"
 ]
 

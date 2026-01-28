@@ -1,5 +1,8 @@
 import logging
 from time import sleep
+from typing import Any
+
+import asyncio
 
 from adafruit_servokit import ServoKit
 
@@ -24,3 +27,8 @@ class RaspberryPiController:
     def setAngle(self, pinIndex, angle, delay=0.5):
         self.kit.servo[pinIndex].angle = angle
         sleep(delay)
+
+    async def slowSetAngle(self, pinIndex, startingAngle, endingAngle, steps=1, delay=0.5):
+        for i in range(startingAngle, endingAngle, steps):
+            self.kit.servo[pinIndex].angle = i
+            await asyncio.sleep(delay)
